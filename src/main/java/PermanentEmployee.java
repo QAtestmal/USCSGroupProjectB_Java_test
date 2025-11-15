@@ -1,13 +1,19 @@
-public class PermanentEmployee extends BaseClass {
+public class PermanentEmployee extends Employee {
 
-    public void PrintEmployeeDetails(String name, String id){
-        System.out.println("Employee Id: "+ id+" " + "Employee Type: Permenent"  + " " +"Employee Name: "+ name );
-
-    }
-    public int calculateSalary(int basicSalary) {
-       int salary = basicSalary + (basicSalary * 20 / 100) - (basicSalary * 10 / 100);
-        return salary;
+    public PermanentEmployee(String id, String name, int basicSalary) {
+        super(id, name, basicSalary);
     }
 
+    @Override
+    public int calculateSalary() {
+        int allowance = basicSalary * 20 / 100;
+        int tax = basicSalary * 10 / 100;
+        return basicSalary + allowance - tax;
+    }
 
+    @Override
+    public void printDetails() {
+        System.out.println("Employee Type: Permanent");
+        super.printDetails();
+    }
 }
